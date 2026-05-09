@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Напоминалка Бот — не забывай о важном</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0B1120 0%, #19233C 100%);
+            color: #F0F3FA;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        
+        .header {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+       
+        .bot-icon {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(145deg, #FFB347, #FF8C00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        .bot-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;   
+            display: block;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #FFFFFF, #FFD18C);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .subhead {
+            font-size: 1.25rem;
+            color: #B0C4DE;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        
+        .btn-telegram {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #2AABEE;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            margin-top: 32px;
+            box-shadow: 0 8px 20px rgba(42,171,238,0.3);
+        }
+
+        .btn-telegram i {
+            font-size: 1.3rem;
+        }
+
+        .btn-telegram:hover {
+            background: #1e95d0;
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px rgba(42,171,238,0.4);
+        }
+
+        
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 48px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+            color: #FFB347;
+        }
+
+       
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 32px 24px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #FFB347;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        
+        .commands-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .command-badge {
+            background: #1F2A48;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fed350;
+            border: 1px solid #FFD96630;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .command-badge i {
+            font-size: 1.1rem;
+            color: #FFD966;
+        }
+
+        
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #7A8CAA;
+            font-size: 0.9rem;
+        }
+
+        code {
+            background: #1A253C;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: monospace;
+            color: #FFD966;
+        }
+
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .header { padding: 40px 0 30px; }
+            .section { padding: 50px 0; }
+            .command-badge { font-size: 0.9rem; padding: 8px 16px; }
+            .bot-icon {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="bot-icon">
+           
+            <img src="avatar_bot.png" alt="Аватар бота">
+        </div>
+        <h1>Напоминалка Бот</h1>
+        <div class="subhead">Никогда не забывай о важных делах, встречах и задачах</div>
+        <a href="https://t.me/Mybot_to_fleys_bot" class="btn-telegram" target="_blank">
+            <i class="fab fa-telegram-plane"></i> Открыть в Telegram
+        </a>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-star"></i>
+            <span>Что умеет бот</span>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-clock"></i></div>
+                <h3>Точные напоминания</h3>
+                <p>Укажи дату и время (по московскому времени) — бот пришлёт уведомление ровно в назначенный момент.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-list-ul"></i></div>
+                <h3>Управление списком</h3>
+                <p>Просматривай все активные напоминания и удаляй ненужные — порядок в делах.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
+                <h3>Работа с часовыми поясами</h3>
+                <p>Автоматический пересчёт из МСК в UTC — напоминания приходят вовремя даже на серверах за границей.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-terminal"></i>
+            <span>Команды</span>
+        </div>
+        <div class="commands-list">
+            <span class="command-badge"><i class="fas fa-plus-circle"></i> /plan</span>
+            <span class="command-badge"><i class="fas fa-list"></i> /my</span>
+            <span class="command-badge"><i class="fas fa-trash-alt"></i> /cancel</span>
+            <span class="command-badge"><i class="fas fa-question-circle"></i> /help</span>
+        </div>
+        <div style="text-align: center; margin-top: 30px;">
+            <p style="color: #B0C4DE;"><i class="fas fa-magic"></i> Просто отправь <strong>/plan</strong>, напиши название и дату в формате <strong>ДД.ММ.ГГГГ ЧЧ:ММ</strong><br>Пример: <code>09.05.2025 14:30</code></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-rocket"></i>
+            <span>Как начать</span>
+        </div>
+        <div style="max-width: 700px; margin: 0 auto; background: rgba(255,255,255,0.03); border-radius: 32px; padding: 32px; text-align: center;">
+            <p style="margin-bottom: 20px;"><i class="fas fa-arrow-right"></i> 1. Нажми на кнопку «Открыть в Telegram»</p>
+            <p style="margin-bottom: 20px;"><i class="fas fa-arrow-right"></i> 2. Нажми «Запустить» / «Start»</p>
+            <p style="margin-bottom: 20px;"><i class="fas fa-arrow-right"></i> 3. Отправь команду <strong>/plan</strong> и следуй инструкциям</p>
+            <a href="https://t.me/Mybot_to_fleys_bot" class="btn-telegram" style="margin-top: 10px;" target="_blank">
+                <i class="fab fa-telegram-plane"></i> Перейти к боту
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><i class="far fa-copyright"></i> 2026 Напоминалка Бот — ваш личный помощник в Telegram</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;"><i class="fas fa-code"></i> Работает на Python + Render · Вебхуки + JobQueue</p>
+    </div>
+</div>
+
+</body>
+</html>
